@@ -19,6 +19,7 @@ import { FamilyCards, useFamily } from "./family";
 import { albumFiles } from "@/lib/media";
 import { ArchiveButton, GuestPhotoForm, PhotoAlbum } from "./photo-collection";
 import { Field } from "./builder-fields";
+import { Guestbook } from "./guestbook";
 import { LocalVideo } from "./media";
 import {
   useEffect,
@@ -61,19 +62,15 @@ import {
   firstName,
   id,
   guestStoreKey,
-  wishStoreKey,
   mockGuests,
-  mockWishes,
   type Guest,
   type Media,
   type Wedding,
   type WeddingEvent,
-  type Wish,
 } from "@/lib/wedding";
 import { downloadFile, readLocal, saveLocal, useLocal } from "@/lib/local";
 import { Countdown, Flourish, Modal, Photo, Reveal, SharePanel } from "./ui";
 
-const emptyWishes: Wish[] = [];
 const navLabels: Record<string, string> = {
   events: "Events",
   story: "Our story",
@@ -569,72 +566,6 @@ function RSVP({
         </label>
         <button className="invite-btn" type="submit">
           Send RSVP <ArrowRight size={17} />
-        </button>
-        <p className="form-status" role="status">
-          {status}
-        </p>
-      </form>
-    </>
-  );
-}
-
-function Guestbook({
-  slug,
-  sample,
-  preview,
-}: {
-  slug: string;
-  sample: boolean;
-  preview: boolean;
-}) {
-  const { value: wishes } = useLocal(wishStoreKey(slug), emptyWishes);
-  const [status, setStatus] = useState("");
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const fields = new FormData(form);
-    const name = String(fields.get("name")).trim();
-    const message = String(fields.get("message")).trim();
-    if (!name || !message) {
-      setStatus("Please enter your name and a message.");
-      return;
-    }
-    if (preview) {
-      setStatus("This is how a guest’s wish will be confirmed.");
-      return;
-    }
-    if (
-      saveLocal(wishStoreKey(slug), [
-        { id: id(), name, message },
-        ...readLocal(wishStoreKey(slug), emptyWishes),
-      ])
-    ) {
-      form.reset();
-      setStatus("Your wish was added to the guestbook.");
-    } else setStatus("Your browser could not save the wish.");
-  }
-  return (
-    <>
-      <SectionHead label="The guestbook" title="Leave a little love" />
-      <div className="invite-wishes">
-        {[...wishes, ...(sample ? mockWishes : [])].map((wish) => (
-          <blockquote key={wish.id}>
-            <p>“{wish.message}”</p>
-            <cite>{wish.name}</cite>
-          </blockquote>
-        ))}
-      </div>
-      <form className="invite-form" onSubmit={submit}>
-        <label className="field">
-          Your name
-          <input name="name" required maxLength={90} autoComplete="name" />
-        </label>
-        <label className="field">
-          Your wedding wish
-          <textarea name="message" required maxLength={500} rows={3} />
-        </label>
-        <button className="invite-btn">
-          Sign the guestbook <Heart size={16} />
         </button>
         <p className="form-status" role="status">
           {status}
@@ -1159,7 +1090,9 @@ export function Invitation({
       />
     ),
     guestbook: (
-      <Guestbook slug={slug} sample={sample} preview={preview || test} />
+      <Guestbook slug={slug} sample={sample} preview={preview || test}>
+        <SectionHead label="The guestbook" title="Leave a little love" />
+      </Guestbook>
     ),
     guestPhotos:
       mode === "memory" ? (

@@ -355,6 +355,78 @@
   background: white;
   font-size: 14px;
 }
+.pilot-guestbook {
+  background: #f3e9e3;
+}
+.pilot-guestbook .pilot-guestbook-note {
+  margin: 0 auto 24px;
+}
+.pilot-guestbook .invite-wishes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+  max-width: 760px;
+  margin: 0 auto 24px;
+}
+.pilot-guestbook blockquote {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--pilot-line);
+  background: #fffaf3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.pilot-guestbook blockquote p {
+  font: 24px/1.2 var(--pilot-serif);
+  white-space: pre-line;
+}
+.pilot-guestbook cite {
+  display: block;
+  margin-top: 8px;
+  color: var(--pilot-plum);
+  font-size: 13px;
+  font-style: normal;
+}
+.pilot-guestbook .invite-form {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+}
+.pilot-guestbook .field :is(input, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--pilot-line);
+  border-radius: 2px;
+  background: #fffaf3;
+  color: var(--pilot-ink);
+  font: 16px/1.5 var(--pilot-sans);
+}
+.pilot-guestbook textarea {
+  resize: vertical;
+}
+.pilot-guestbook .invite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--pilot-plum);
+  border-radius: 2px;
+  background: var(--pilot-plum);
+  color: #fffaf3;
+  font-weight: 700;
+}
+.pilot-guestbook .invite-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.pilot-guestbook .form-status:empty {
+  margin-top: -12px;
+}
 .pilot-invitation .button-row {
   display: flex;
   flex-wrap: wrap;

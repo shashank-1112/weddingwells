@@ -10,6 +10,7 @@ import {
   MapPin,
   Share2,
 } from "lucide-react";
+import { Guestbook } from "@/components/guestbook";
 import { Countdown, Modal, Photo, SharePanel } from "@/components/ui";
 import { isPilotDate, type PilotWedding } from "@/lib/pilot";
 import { dateLabel, timeLabel } from "@/lib/wedding";
@@ -174,6 +175,22 @@ export function PilotInvitation({
               </button>
             ))}
           </div>
+        </section>
+      )}
+      {wedding.sample && (
+        <section
+          className="pilot-section pilot-guestbook"
+          aria-labelledby="pilot-guestbook-title"
+        >
+          <Guestbook slug="first-wedding-pilot-sample" sample preview={preview}>
+            <p className="pilot-label">The guestbook</p>
+            <h2 id="pilot-guestbook-title">Leave a little love</h2>
+            <p className="pilot-guestbook-note">
+              {preview
+                ? "Guests can leave a wedding wish here."
+                : "Try leaving a wedding wish. Demo wishes are saved in this browser."}
+            </p>
+          </Guestbook>
         </section>
       )}
       <footer className="pilot-guest-footer">
