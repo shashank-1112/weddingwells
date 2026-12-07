@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
 };
 
+//COMMENT: This layout is used for the guest invitation page. It wraps the content in a basic HTML structure and includes a skip link for accessibility.
 export default function GuestLayout({
   children,
 }: {
