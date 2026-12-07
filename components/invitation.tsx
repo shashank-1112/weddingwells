@@ -1255,6 +1255,8 @@ export function Invitation({
       </div>
     );
   const showSection = (section: string) =>
+    // Leave attendance requests out of the initial invitation.
+    section !== "rsvp" &&
     permitted(section) &&
     ((wedding.visible as Record<string, boolean>)[section] ?? true) &&
     !!content[section] &&

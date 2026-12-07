@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
@@ -22,6 +23,7 @@ export default function GuestLayout({
           Skip to the invitation
         </a>
         {children}
+        <Analytics />
       </body>
     </html>
   );
