@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "sample": true,
+  "firstName": "Riya",
+  "secondName": "Arjun",
+  "date": "2027-05-09",
+  "city": "Pune, Maharashtra",
+  "message": "With our families, we would love for you to join us for a day of good food, familiar faces and new memories.",
+  "events": [
+    {
+      "id": "haldi",
+      "name": "Haldi",
+      "date": "2027-05-09",
+      "time": "10:30",
+      "venue": "Fictional garden venue, Pune",
+      "dress": "A touch of yellow",
+      "detail": "A morning of turmeric, marigolds and blessings from the family."
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding Ceremony",
+      "date": "2027-05-09",
+      "time": "17:30",
+      "venue": "Fictional garden venue, Pune",
+      "dress": "Festive Indian attire",
+      "detail": "Join us in the courtyard for the ceremony, followed by dinner."
+    }
+  ],
+  "photos": [
+    {
+      "id": "cover",
+      "name": "Illustrative couple portrait",
+      "src": "/assets/minimal.webp"
+    },
+    {
+      "id": "flowers",
+      "name": "Wedding flowers",
+      "src": "/assets/floral.webp"
+    },
+    {
+      "id": "stationery",
+      "name": "Wedding details",
+      "src": "/assets/details.webp"
+    }
+  ]
+}

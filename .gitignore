@@ -6,3 +6,7 @@ test-results/
 *.tsbuildinfo
 .DS_Store
 .env*
+
+# Private handoff files for the first-wedding pilot
+wedding-pilot-draft*.json
+/pilot/private/

@@ -62,3 +62,7 @@ A production service would need authenticated couple, guest and partner accounts
 The TypeScript check and production build passed. In Chromium, the verification covered all 18 experience demos, draft persistence, Story Director analysis, visual editing, checkout, publishing, lifecycle modes, guest event filtering, RSVP and CSV import/export, family audio and approval, guest photos, QR and ZIP downloads, privacy settings, and the partner approval-to-publication workflow. The responsive pass checked 27 routes and the three flagship demos at 320, 390, 768 and 1440 CSS pixels.
 
 [Asset credits and licences](ASSET_LICENSES.md)
+
+## First-wedding pilot
+
+Use the [pilot workflow](pilot/README.md) for a local edit and preview experience and a separate static wedding invitation for guests.
